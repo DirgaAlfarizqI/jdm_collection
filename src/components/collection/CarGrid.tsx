@@ -175,7 +175,7 @@ export default function CarGrid() {
     <section
       id="koleksi"
       aria-label="Koleksi Mobil JDM"
-      className="py-28 relative min-h-screen overflow-hidden bg-black"
+      className="py-20 sm:py-28 relative min-h-[100svh] overflow-hidden bg-black flex flex-col justify-center"
     >
       {/* BACKGROUND VIDEO FOR COLLECTION SECTION (Audio takes over when scrolled into view) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -192,35 +192,35 @@ export default function CarGrid() {
         {/* 45% Dark Overlay so cards & specs stay readable over the video */}
         <div className="absolute inset-0 bg-black/45" />
         {/* Deep Seamless Top & Bottom Black Gradients to blend with Hero above and Garage below */}
-        <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-black via-black/80 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black via-black/85 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-36 sm:h-56 bg-gradient-to-b from-black via-black/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-36 sm:h-56 bg-gradient-to-t from-black via-black/85 to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Heading with Letter Flip & "+ Tambah Mobil" Button */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start">
             <LetterFlipText
               as="span"
               text="THE JDM VAULT"
               staggerDelay={0.025}
-              className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-[#E11D2E] mb-2 !justify-start"
+              className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#E11D2E] mb-2 md:!justify-start"
             />
             <LetterFlipText
               as="h2"
               text="KOLEKSI MOBIL & SPESIFIKASI"
               staggerDelay={0.028}
               letterClassName="text-extrude-white"
-              className="font-racing font-black uppercase tracking-wider text-4xl sm:text-5xl text-[#F5F0F0] !justify-start"
+              className="font-racing font-black uppercase tracking-wider text-3xl sm:text-5xl text-[#F5F0F0] md:!justify-start"
             />
           </div>
 
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#8A0303] hover:bg-[#B30B0B] text-[#F5F0F0] font-racing font-black text-lg tracking-wider uppercase shadow-lg shadow-[#8A0303]/35 border border-[#E11D2E]/50 transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl bg-[#8A0303] hover:bg-[#B30B0B] text-[#F5F0F0] font-racing font-black text-base sm:text-lg tracking-wider uppercase shadow-lg shadow-[#8A0303]/35 border border-[#E11D2E]/50 transition-all"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-5 h-5 shrink-0" />
             <span>TAMBAH MOBIL & SPESIFIKASI</span>
           </button>
         </div>
@@ -256,7 +256,7 @@ export default function CarGrid() {
             </AnimatePresence>
           </motion.div>
         ) : (
-          <div className="py-24 text-center max-w-3xl mx-auto">
+          <div className="py-12 sm:py-24 text-center max-w-3xl mx-auto px-2">
             <LetterFlipText
               as="h3"
               text={
@@ -266,9 +266,9 @@ export default function CarGrid() {
               }
               staggerDelay={0.03}
               letterClassName="text-extrude-white"
-              className="font-racing font-black text-4xl sm:text-6xl text-[#F5F0F0] uppercase tracking-wider mb-3"
+              className="font-racing font-black text-3xl sm:text-6xl text-[#F5F0F0] uppercase tracking-wider mb-3"
             />
-            <p className="text-base sm:text-lg font-bold text-[#F5F0F0]/90 max-w-xl mx-auto mb-8 leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">
+            <p className="text-sm sm:text-lg font-bold text-[#F5F0F0]/90 max-w-xl mx-auto mb-8 leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">
               {allCars.length === 0
                 ? 'Tambahkan koleksi mobil JDM beserta spesifikasi mesin, tenaga, foto, dan daftar modifikasinya.'
                 : 'Tidak ada mobil yang cocok dengan filter pencarian Anda.'}

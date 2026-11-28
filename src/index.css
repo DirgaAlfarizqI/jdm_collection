@@ -153,7 +153,7 @@ html:not(.dark) .bg-grid-pattern {
   background-size: 24px 24px;
 }
 
-/* 3D Extrude Typography Effects for Hero Section */
+/* 3D Extrude Typography Effects for Hero & Car Screens (Responsive for Mobile & Desktop) */
 .text-extrude-white {
   color: #F5F0F0;
   text-shadow:
@@ -162,11 +162,8 @@ html:not(.dark) .bg-grid-pattern {
     0 3px 0 #9E8585,
     0 4px 0 #7E6262,
     0 5px 0 #5E3F41,
-    0 6px 0 #422225,
-    0 7px 0 #2B1013,
-    0 8px 0 #180709,
-    0 16px 28px rgba(0, 0, 0, 0.92),
-    0 24px 48px rgba(138, 3, 3, 0.55);
+    0 10px 20px rgba(0, 0, 0, 0.92),
+    0 16px 32px rgba(138, 3, 3, 0.55);
 }
 
 .text-extrude-crimson {
@@ -177,11 +174,38 @@ html:not(.dark) .bg-grid-pattern {
     0 3px 0 #910711,
     0 4px 0 #75030B,
     0 5px 0 #5C0208,
-    0 6px 0 #420105,
-    0 7px 0 #2B0103,
-    0 8px 0 #160002,
-    0 16px 28px rgba(0, 0, 0, 0.95),
-    0 22px 45px rgba(225, 29, 46, 0.65);
+    0 10px 20px rgba(0, 0, 0, 0.95),
+    0 16px 32px rgba(225, 29, 46, 0.65);
+}
+
+@media (min-width: 640px) {
+  .text-extrude-white {
+    text-shadow:
+      0 1px 0 #D8C8C8,
+      0 2px 0 #BDA8A8,
+      0 3px 0 #9E8585,
+      0 4px 0 #7E6262,
+      0 5px 0 #5E3F41,
+      0 6px 0 #422225,
+      0 7px 0 #2B1013,
+      0 8px 0 #180709,
+      0 16px 28px rgba(0, 0, 0, 0.92),
+      0 24px 48px rgba(138, 3, 3, 0.55);
+  }
+
+  .text-extrude-crimson {
+    text-shadow:
+      0 1px 0 #C81422,
+      0 2px 0 #AD0D19,
+      0 3px 0 #910711,
+      0 4px 0 #75030B,
+      0 5px 0 #5C0208,
+      0 6px 0 #420105,
+      0 7px 0 #2B0103,
+      0 8px 0 #160002,
+      0 16px 28px rgba(0, 0, 0, 0.95),
+      0 22px 45px rgba(225, 29, 46, 0.65);
+  }
 }
 
 .text-extrude-subtitle {
@@ -189,6 +213,5 @@ html:not(.dark) .bg-grid-pattern {
   text-shadow:
     0 1px 0 #7A1C22,
     0 2px 0 #4A0B0E,
-    0 3px 0 #210305,
-    0 8px 20px rgba(0, 0, 0, 0.95);
+    0 6px 16px rgba(0, 0, 0, 0.95);
 }

@@ -264,7 +264,7 @@ export default function Hero() {
       aria-label="Hero JDM Collection"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen w-full overflow-hidden bg-[#0A0405] text-[#F5F0F0] flex flex-col justify-between pt-24 pb-8 select-none"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#0A0405] text-[#F5F0F0] flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 select-none"
     >
       {/* FULL-BLEED HERO BACKGROUND VIDEO (WITH CONTINUOUS SOUND) + 30% TRANSPARENT BLACK OVERLAY */}
       <motion.div
@@ -295,7 +295,7 @@ export default function Hero() {
       {/* Deep Seamless Black Gradient at Bottom Edge */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black via-black/80 to-transparent z-10 pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-36 sm:h-56 bg-gradient-to-t from-black via-black/80 to-transparent z-10 pointer-events-none"
       />
 
       {/* Top Spacer */}
@@ -318,18 +318,18 @@ export default function Hero() {
           }}
         >
           {/* Subtitle with Letter Flip */}
-          <div className="mb-3">
+          <div className="mb-2 sm:mb-3">
             <LetterFlipText
               as="p"
               text={`WELCOME TO ${garageConfig.collectionName}`}
               staggerDelay={0.025}
               letterClassName="text-extrude-subtitle"
-              className="text-xs sm:text-sm font-mono font-extrabold tracking-[0.34em] uppercase"
+              className="text-[10px] sm:text-sm font-mono font-extrabold tracking-[0.18em] sm:tracking-[0.34em] uppercase"
             />
           </div>
 
           {/* 3D Extruded Giant Headline with Letter Flip: LEGENDS NEVER DIE */}
-          <h1 className="font-racing font-black uppercase tracking-[0.07em] text-6xl sm:text-8xl lg:text-9xl leading-[0.95] mb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <h1 className="font-racing font-black uppercase tracking-[0.04em] sm:tracking-[0.07em] text-5xl xs:text-6xl sm:text-8xl lg:text-9xl leading-[1.02] sm:leading-[0.95] mb-4 sm:mb-6 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 gap-y-1.5">
             <LetterFlipText
               text="LEGENDS NEVER"
               staggerDelay={0.035}
@@ -344,7 +344,7 @@ export default function Hero() {
           </h1>
 
           {/* 3D Extruded Tagline */}
-          <p className="text-sm sm:text-lg font-semibold text-extrude-subtitle max-w-xl mx-auto mb-9">
+          <p className="text-xs sm:text-lg font-semibold text-extrude-subtitle max-w-md sm:max-w-xl mx-auto mb-7 sm:mb-9 px-2">
             {garageConfig.tagline}
           </p>
         </motion.div>
@@ -353,10 +353,10 @@ export default function Hero() {
         <div className="flex items-center justify-center">
           <MagneticButton
             href="#koleksi"
-            className="inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-[#8A0303] hover:bg-[#B30B0B] active:bg-[#E11D2E] text-[#F5F0F0] font-racing font-black text-xl tracking-widest uppercase shadow-[0_6px_0_#3B0101,0_15px_35px_rgba(0,0,0,0.85)] hover:shadow-[0_6px_0_#5C0202,0_0_40px_rgba(225,29,46,0.85)] active:translate-y-1 border border-[#E11D2E]/60 transition-all duration-200 group"
+            className="inline-flex items-center gap-2.5 sm:gap-3 px-6 sm:px-9 py-3.5 sm:py-4 rounded-2xl bg-[#8A0303] hover:bg-[#B30B0B] active:bg-[#E11D2E] text-[#F5F0F0] font-racing font-black text-base sm:text-xl tracking-widest uppercase shadow-[0_5px_0_#3B0101,0_12px_28px_rgba(0,0,0,0.85)] sm:shadow-[0_6px_0_#3B0101,0_15px_35px_rgba(0,0,0,0.85)] active:translate-y-1 border border-[#E11D2E]/60 transition-all duration-200 group"
           >
             <span>EXPLORE COLLECTION</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
           </MagneticButton>
         </div>
       </motion.div>
@@ -366,19 +366,19 @@ export default function Hero() {
         <a
           href="#koleksi"
           aria-label="Jelajahi Koleksi Mobil JDM"
-          className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-[#F5F0F0]/25 text-[#F5F0F0] hover:bg-[#8A0303] hover:border-[#E11D2E] transition-colors animate-bounce"
+          className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/50 backdrop-blur-sm border border-[#F5F0F0]/25 text-[#F5F0F0] hover:bg-[#8A0303] hover:border-[#E11D2E] transition-colors animate-bounce"
         >
           <ChevronDown className="w-4 h-4" />
         </a>
 
-        {/* Minimal Video Sound Indicator Pill (Bottom-Right) */}
+        {/* Minimal Video Sound Indicator Pill (Bottom-Right, compact on mobile) */}
         <button
           type="button"
           onClick={toggleSound}
           aria-label={soundActive ? 'Matikan suara video' : 'Nyalakan suara video'}
-          className="fixed bottom-5 right-5 z-[85] flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#120708]/85 hover:bg-[#8A0303]/90 backdrop-blur-xl border border-[#8A0303]/60 shadow-[0_10px_30px_rgba(0,0,0,0.85)] text-[#F5F0F0] transition-all select-none"
+          className="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-[85] flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-[#120708]/90 hover:bg-[#8A0303]/90 backdrop-blur-xl border border-[#8A0303]/60 shadow-[0_10px_30px_rgba(0,0,0,0.85)] text-[#F5F0F0] transition-all select-none"
         >
-          <div className="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <div className="flex items-end gap-0.5 h-3" aria-hidden="true">
             {[0, 1, 2, 3].map((bar) => (
               <span
                 key={bar}
@@ -386,19 +386,19 @@ export default function Hero() {
                   soundActive ? 'animate-pulse' : 'h-1 opacity-40'
                 }`}
                 style={{
-                  height: soundActive ? `${6 + ((bar * 5) % 10)}px` : '4px',
+                  height: soundActive ? `${5 + ((bar * 4) % 8)}px` : '3px',
                   animationDelay: `${bar * 120}ms`,
                 }}
               />
             ))}
           </div>
-          <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#F5F0F0]">
-            {soundActive ? zoneLabelMap[activeZone] : 'AUDIO MUTED'}
+          <span className="text-[9px] sm:text-[11px] font-mono font-bold tracking-wider uppercase text-[#F5F0F0]">
+            {soundActive ? zoneLabelMap[activeZone] : 'MUTED'}
           </span>
           {soundActive ? (
-            <Volume2 className="w-3.5 h-3.5 text-[#E11D2E]" />
+            <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E11D2E]" />
           ) : (
-            <VolumeX className="w-3.5 h-3.5 text-[#B8A9A9]" />
+            <VolumeX className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#B8A9A9]" />
           )}
         </button>
       </div>
