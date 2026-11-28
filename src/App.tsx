@@ -10,6 +10,8 @@ import CarGrid from './components/collection/CarGrid';
 import GarageOwnerSection from './components/sections/GarageOwnerSection';
 import JdmHistorySection from './components/sections/JdmHistorySection';
 import ContactForm from './components/sections/ContactForm';
+import HondaNsxSection from './components/sections/HondaNsxSection';
+import MazdaRx7Section from './components/sections/MazdaRx7Section';
 import CarDetail from './pages/CarDetail';
 import { garageConfig } from './data/cars';
 
@@ -25,6 +27,8 @@ function HomeView() {
       <GarageOwnerSection />
       <JdmHistorySection />
       <ContactForm />
+      <HondaNsxSection />
+      <MazdaRx7Section />
     </SpeedWipeTransition>
   );
 }

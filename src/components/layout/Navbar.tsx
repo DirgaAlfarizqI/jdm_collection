@@ -9,6 +9,8 @@ const navLinks = [
   { label: 'Supra MK4', href: '#garasi', id: 'garasi' },
   { label: 'Silvia S13', href: '#sejarah', id: 'sejarah' },
   { label: 'Skyline R34', href: '#kontak', id: 'kontak' },
+  { label: 'Honda NSX', href: '#screen-nsx', id: 'screen-nsx' },
+  { label: 'Mazda RX7', href: '#screen-rx7', id: 'screen-rx7' },
 ];
 
 export default function Navbar() {

@@ -111,6 +111,8 @@ export interface GarageConfig {
   screen3Video: string;
   screen4Video: string;
   screen5Video: string;
+  screen6Video: string;
+  screen7Video: string;
   ownerName: string;
   ownerRole: string;
   city: string;
@@ -158,6 +160,8 @@ export const garageConfig: GarageConfig = {
   screen3Video: "./video/supra_mk4.mp4",
   screen4Video: "./video/silvia_s13.mp4",
   screen5Video: "./video/skyline_gtr34.mp4",
+  screen6Video: "./video/honda_nsx.mp4",
+  screen7Video: "./video/mazda_rx7.mp4",
   ownerName: "Dirga Alfarizq Ilhamsyah",
   ownerRole: "JDM Collector, Tuning Builder & Automotive Curator",
   city: "Medan, Indonesia",
