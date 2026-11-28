@@ -9,10 +9,10 @@ export default function GarageOwnerSection() {
     <section
       id="garasi"
       aria-label="Layar 3 Toyota Supra MK4"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-black flex flex-col items-center justify-center px-4 select-none"
+      className="relative min-h-[65svh] sm:min-h-[100svh] w-full overflow-hidden bg-black flex flex-col items-center justify-center px-4 py-16 sm:py-0 select-none"
     >
-      {/* FULLSCREEN VIDEO: SUPRA MK4 */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* FULLSCREEN VIDEO: SUPRA MK4 (Adaptive full-frame on mobile so car is never cropped out) */}
+      <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center bg-black">
         <video
           id="screen3-bg-video"
           src={garageConfig.screen3Video}
@@ -21,12 +21,12 @@ export default function GarageOwnerSection() {
           muted
           playsInline
           preload="auto"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-contain sm:object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/25" />
         {/* Deep Seamless Top & Bottom Black Gradients */}
-        <div className="absolute inset-x-0 top-0 h-36 sm:h-56 bg-gradient-to-b from-black via-black/80 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-36 sm:h-56 bg-gradient-to-t from-black via-black/85 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 sm:h-56 bg-gradient-to-b from-black via-black/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 sm:h-56 bg-gradient-to-t from-black via-black/85 to-transparent" />
       </div>
 
       {/* CLEAN CAR NAME DISPLAY ONLY (LETTER FLIP + 3D EXTRUDE) */}

@@ -264,9 +264,9 @@ export default function Hero() {
       aria-label="Hero JDM Collection"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#0A0405] text-[#F5F0F0] flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 select-none"
+      className="relative min-h-[65svh] sm:min-h-[100svh] w-full overflow-hidden bg-black text-[#F5F0F0] flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 select-none"
     >
-      {/* FULL-BLEED HERO BACKGROUND VIDEO (WITH CONTINUOUS SOUND) + 30% TRANSPARENT BLACK OVERLAY */}
+      {/* FULL-BLEED HERO BACKGROUND VIDEO (Adaptive uncropped widescreen on mobile + ambient blur fill, full cover on laptop) */}
       <motion.div
         style={{
           x: prefersReducedMotion ? 0 : bgParallaxX,
@@ -274,8 +274,16 @@ export default function Hero() {
           scale: 1.03,
           willChange: 'transform',
         }}
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 flex items-center justify-center bg-black"
       >
+        {/* Mobile ambient blurred backdrop so top/bottom blend seamlessly with video colors */}
+        <img
+          src={garageConfig.heroBackground}
+          alt=""
+          aria-hidden="true"
+          className="sm:hidden absolute inset-0 w-full h-full object-cover blur-2xl opacity-45 scale-110"
+        />
+
         <video
           ref={videoRef}
           id="hero-bg-video"
@@ -285,7 +293,7 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
-          className="w-full h-full object-cover object-center"
+          className="relative w-full h-full object-contain sm:object-cover object-center"
         />
 
         {/* 30% Black Transparent Overlay (25-35% range) */}

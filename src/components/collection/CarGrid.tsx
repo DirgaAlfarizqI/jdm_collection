@@ -175,10 +175,10 @@ export default function CarGrid() {
     <section
       id="koleksi"
       aria-label="Koleksi Mobil JDM"
-      className="py-20 sm:py-28 relative min-h-[100svh] overflow-hidden bg-black flex flex-col justify-center"
+      className="py-16 sm:py-28 relative min-h-[65svh] sm:min-h-[100svh] overflow-hidden bg-black flex flex-col justify-center"
     >
-      {/* BACKGROUND VIDEO FOR COLLECTION SECTION (Audio takes over when scrolled into view) */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* BACKGROUND VIDEO FOR COLLECTION SECTION (Adaptive full-frame on mobile, full cover on laptop) */}
+      <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center bg-black">
         <video
           id="collection-bg-video"
           src={garageConfig.collectionVideo}
@@ -187,13 +187,13 @@ export default function CarGrid() {
           muted
           playsInline
           preload="auto"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-contain sm:object-cover object-center"
         />
         {/* 45% Dark Overlay so cards & specs stay readable over the video */}
         <div className="absolute inset-0 bg-black/45" />
         {/* Deep Seamless Top & Bottom Black Gradients to blend with Hero above and Garage below */}
-        <div className="absolute inset-x-0 top-0 h-36 sm:h-56 bg-gradient-to-b from-black via-black/80 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-36 sm:h-56 bg-gradient-to-t from-black via-black/85 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 sm:h-56 bg-gradient-to-b from-black via-black/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 sm:h-56 bg-gradient-to-t from-black via-black/85 to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
