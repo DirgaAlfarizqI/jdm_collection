@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: 138 3 3;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom subtle scrollbars with Blood Red theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0405;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #F5F0F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #261012;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B30B0B;
+}
+
+/* Perspective & 3D Card Utilities */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle Architectural Grid Pattern (Blood Red tint) */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(138, 3, 3, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 3, 3, 0.08) 1px, transparent 1px);
+}
+
+html:not(.dark) .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(138, 3, 3, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 3, 3, 0.05) 1px, transparent 1px);
+}
+
+/* Pendulum idle animation for 2D fallback lanyard */
+@keyframes pendulumSwing {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-pendulum {
+  transform-origin: top center;
+  animation: pendulumSwing 5.5s ease-in-out infinite;
+}
+
+/* JDM Engine Idle & Rev Vibrations (GPU transform only) */
+@keyframes jdmIdleVibration {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  25% {
+    transform: translate3d(-0.4px, -0.7px, 0);
+  }
+  50% {
+    transform: translate3d(0.4px, 0.3px, 0);
+  }
+  75% {
+    transform: translate3d(-0.3px, 0.6px, 0);
+  }
+}
+
+@keyframes jdmRevShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-2.5px, -2px, 0) rotate(-0.5deg);
+  }
+  30% {
+    transform: translate3d(2.5px, 1.5px, 0) rotate(0.5deg);
+  }
+  45% {
+    transform: translate3d(-3px, 1px, 0) rotate(-0.6deg);
+  }
+  60% {
+    transform: translate3d(2px, -2.5px, 0) rotate(0.4deg);
+  }
+  75% {
+    transform: translate3d(-1.5px, 1.5px, 0) rotate(-0.3deg);
+  }
+}
+
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.45;
+  }
+}
+
+.animate-jdm-idle {
+  animation: jdmIdleVibration 0.16s linear infinite;
+  will-change: transform;
+}
+
+.animate-jdm-rev {
+  animation: jdmRevShake 0.11s linear infinite;
+  will-change: transform;
+}
+
+.animate-neon-flicker {
+  animation: neonFlicker 5.5s infinite;
+}
+
+/* Film grain texture overlay */
+.jdm-film-grain {
+  background-image: radial-gradient(rgba(245, 240, 240, 0.055) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* 3D Extrude Typography Effects for Hero Section */
+.text-extrude-white {
+  color: #F5F0F0;
+  text-shadow:
+    0 1px 0 #D8C8C8,
+    0 2px 0 #BDA8A8,
+    0 3px 0 #9E8585,
+    0 4px 0 #7E6262,
+    0 5px 0 #5E3F41,
+    0 6px 0 #422225,
+    0 7px 0 #2B1013,
+    0 8px 0 #180709,
+    0 16px 28px rgba(0, 0, 0, 0.92),
+    0 24px 48px rgba(138, 3, 3, 0.55);
+}
+
+.text-extrude-crimson {
+  color: #E11D2E;
+  text-shadow:
+    0 1px 0 #C81422,
+    0 2px 0 #AD0D19,
+    0 3px 0 #910711,
+    0 4px 0 #75030B,
+    0 5px 0 #5C0208,
+    0 6px 0 #420105,
+    0 7px 0 #2B0103,
+    0 8px 0 #160002,
+    0 16px 28px rgba(0, 0, 0, 0.95),
+    0 22px 45px rgba(225, 29, 46, 0.65);
+}
+
+.text-extrude-subtitle {
+  color: #F5F0F0;
+  text-shadow:
+    0 1px 0 #7A1C22,
+    0 2px 0 #4A0B0E,
+    0 3px 0 #210305,
+    0 8px 20px rgba(0, 0, 0, 0.95);
+}
